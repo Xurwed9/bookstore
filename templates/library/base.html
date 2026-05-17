@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Store</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}"> 
+</head>
+<body class="site-body">
+
+    <header class="site-header">
+        <nav class="main-nav">
+            <div class="nav-links-left">
+                <a class="nav-link" href="{% url 'book_list' %}">Book List</a>
+                {% if user.is_staff %}
+                    <span class="separator">|</span>
+                    <a class="nav-link link-admin" href="{% url 'create_book' %}">Add Book</a>
+                {% endif %}
+                {% if user.is_authenticated %}
+                    <span class="separator">|</span>
+                    <a class="nav-link link-my-books" href="{% url 'my_books' %}">My Books</a>
+                {% endif %}
+            </div>
+
+            <div class="nav-auth-right">
+                {% if user.is_authenticated %}
+                    <div class="user-box">
+                        <span class="welcome-text">Welcome, <strong>{{request.user}}</strong></span>
+                        <a class="btn btn-logout" href="{% url 'logout' %}">Logout</a>
+                    </div>
+                {% else %}
+                    <div class="auth-box">
+                        <a class="btn btn-register" href="{% url 'register' %}">Register</a>
+                        <a class="btn btn-login" href="{% url 'login' %}">Login</a>
+                    </div>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        {% block main %}
+            <p>Main content will be displayed here...</p>
+        {% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <p class="footer-text">© 2026 Modern Library. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

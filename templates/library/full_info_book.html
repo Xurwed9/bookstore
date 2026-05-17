@@ -1,0 +1,50 @@
+{% extends 'library/base.html' %}
+{% block main %}
+
+<div class="detail-container">
+    <div class="detail-card">
+        <div class="detail-image-side">
+            {% if book.photo %}
+                <img class="detail-img" src="{{ book.photo.url }}" alt="{{ book.title }}">
+            {% else %}
+                <div class="detail-no-photo">No photo available</div>
+            {% endif %}
+        </div>
+
+        <div class="detail-info-side">
+            <h1 class="detail-title">{{ book.title }}</h1>
+            <p class="detail-author">by {{ book.author }}</p>
+            
+            <div class="detail-specs">
+                <p><strong>Pages:</strong> {{ book.pages }}</p>
+                <p><strong>Available Copies:</strong> {{ book.copies }}</p>
+                <p class="detail-price"><span>Price:</span> ${{ book.price }}</p>
+            </div>
+
+            <div class="detail-description">
+                <h3>Description</h3>
+                <p>{{ book.description }}</p>
+            </div>
+
+            <div class="detail-actions">
+                {% if book.copies > 0 %}
+                    <a class="btn-borrow" href="{% url 'borrow_book' book.pk %}">Borrow this book</a>
+                {% else %}
+                    <div class="status-out">Out of stock</div>
+                {% endif %}
+            </div>
+
+            {% if user.is_staff %}
+                <div class="detail-admin-section">
+                    <h4>Admin Actions</h4>
+                    <div class="detail-admin-buttons">
+                        <a class="btn-detail-edit" href="{% url 'update_book' book.pk %}">Update Book</a>
+                        <a class="btn-detail-delete" href="{% url 'delete_book' book.pk %}">Delete Book</a>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}

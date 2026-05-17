@@ -1,0 +1,39 @@
+{% extends 'library/base.html' %}
+{% block main %}
+
+<div class="my-books-container">
+    <h2 class="page-title">My Books</h2>
+    
+    {% if not borrowed_records %}
+        <div class="empty-state">
+            <p>You have not borrowed any books yet.</p>
+            <a href="{% url 'book_list' %}" class="btn-browse">Browse Books</a>
+        </div>
+    {% else %}
+        <div class="borrowed-list">
+            {% for record in borrowed_records %}
+                <div class="borrowed-item">
+                    <div class="borrowed-img-box">
+                        {% if record.book.photo %}
+                            <img class="borrowed-img" src="{{ record.book.photo.url }}" alt="{{ record.book.title }}">
+                        {% else %}
+                            <div class="borrowed-no-photo">No photo</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="borrowed-info">
+                        <h3 class="borrowed-title">{{ record.book.title }}</h3>
+                        <p class="borrowed-author"><span>Author:</span> {{ record.book.author }}</p>
+                        <p class="borrowed-pages"><span>Pages:</span> {{ record.book.pages }}</p>
+                        
+                        <div class="borrowed-actions">
+                            <a class="btn-return" href="{% url 'return_book' record.pk %}">Return book</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}

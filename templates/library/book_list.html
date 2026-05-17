@@ -1,0 +1,35 @@
+{% extends 'library/base.html' %}
+{% block main %}
+
+<div class="books-container">
+    {% for book in books %}
+        <div class="book-card">
+            <div class="book-image-box">
+                {% if book.photo %}
+                    <img class="book-img" src="{{ book.photo.url }}" alt="{{ book.title }}">
+                {% else %}
+                    <div class="no-photo">No photo</div>
+                {% endif %}
+            </div>
+
+            <div class="book-info">
+                <h3 class="book-title">{{ book.title }}</h3>
+                <p class="book-author"><span>Author:</span> {{ book.author }}</p>
+                <p class="book-copies"><span>Copies:</span> {{ book.copies }}</p>
+                
+                <div class="book-actions">
+                    <a class="btn-read" href="{% url 'read_more' book.pk %}">Read more</a>
+                    
+                    {% if user.is_staff %}
+                        <div class="admin-actions">
+                            <a class="btn-edit" href="{% url 'update_book' book.pk %}">Update</a>
+                            <a class="btn-delete" href="{% url 'delete_book' book.pk %}">Delete</a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
